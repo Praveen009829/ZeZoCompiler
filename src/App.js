@@ -3,13 +3,20 @@ import CodeEditor from "./components/Editor";
 import InputBox from "./components/InputBox";
 import OutputBox from "./components/OutputBox";
 import { runCode } from "./api/runApi";
+import templates from "./templates";
 
 export default function App() {
   const [language, setLanguage] = useState("python");
-  const [code, setCode] = useState("print(5+7)");
+  const [code, setCode] = useState(templates["python"]);
   const [stdin, setStdin] = useState("");
   const [output, setOutput] = useState({});
   const [loading, setLoading] = useState(false);
+
+  const handleLanguageChange = (e) => {
+    const lang = e.target.value;
+    setLanguage(lang);
+    setCode(templates[lang]);  // AUTO-FILL TEMPLATE
+  };
 
   const run = async () => {
     setLoading(true);
@@ -20,12 +27,9 @@ export default function App() {
 
   return (
     <div style={{ padding: "20px" }}>
-      <h1>Online Compiler</h1>
+      <h1>ZeZo Compiler</h1>
 
-      <select
-        value={language}
-        onChange={(e) => setLanguage(e.target.value)}
-      >
+      <select value={language} onChange={handleLanguageChange}>
         <option value="python">Python</option>
         <option value="javascript">Node.js</option>
         <option value="cpp">C++</option>
