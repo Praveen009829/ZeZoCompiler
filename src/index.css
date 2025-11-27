@@ -1,0 +1,13 @@
+.input-box {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.output-box {
+  background: #1e1e1e;
+  color: #fff;
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 5px;
+}
